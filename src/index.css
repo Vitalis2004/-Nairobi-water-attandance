@@ -1,0 +1,127 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-primary: #0B5ED7;
+  --color-primary-strong: #0A58CA;
+  --color-background: #F5F7FA;
+  --color-surface: #ffffff;
+  --color-surface-muted: #F8FAFC;
+  --color-border: #E2E8F0;
+  --color-text: #0F172A;
+  --color-muted: #64748B;
+  --color-success: #16A34A;
+  --color-warning: #F59E0B;
+  --color-danger: #DC2626;
+}
+
+body {
+  font-family: var(--font-sans);
+  background:
+    radial-gradient(circle at top left, rgba(11, 94, 215, 0.16), transparent 32%),
+    linear-gradient(135deg, #f4f9ff 0%, #eef5ff 45%, #f8fbff 100%);
+  color: var(--color-text);
+  min-height: 100vh;
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 24px 60px -28px rgba(15, 23, 42, 0.24);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+.app-shell-glow {
+  box-shadow: 0 30px 90px -40px rgba(0, 63, 135, 0.38);
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.45s ease-out both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.shadow-card {
+  box-shadow: 0 24px 64px -32px rgba(15, 23, 42, 0.16);
+}
+
+.shadow-soft {
+  box-shadow: 0 14px 36px -24px rgba(15, 23, 42, 0.14);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.55);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
+.app-background {
+  background-image:
+    linear-gradient(135deg, rgba(1, 68, 145, 0.10) 0%, rgba(255, 255, 255, 0.30) 35%, rgba(255, 255, 255, 0.20) 100%),
+    url('/back.png');
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+  background-color: #f8fbff;
+  position: relative;
+  overflow: hidden;
+}
+
+.app-background::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at top center, rgba(255, 255, 255, 0.90) 0%, rgba(255, 255, 255, 0.35) 28%, rgba(248, 250, 252, 0.18) 60%, rgba(248, 250, 252, 0.42) 100%);
+  pointer-events: none;
+}
+
+.loader-ring {
+  border: 3px solid transparent;
+  border-top-color: #0056b3;
+  border-right-color: #0056b3;
+  border-radius: 9999px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
